@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adjuster ROI Calculator — What 3D Documentation Saves Per Claim</title>
+<meta name="description" content="Interactive calculator: see how much time and money switching from traditional photo documentation to 3D room scanning saves per claim, per month, and per year.">
+<meta property="og:title" content="Adjuster ROI Calculator — 3D Documentation Savings">
+<meta property="og:description" content="Calculate your savings: traditional photos vs 3D room scanning for insurance claims.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dannyzeiger.github.io/adjuster-roi-calculator/">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f0e8; color: #1a1a2e; line-height: 1.6; }
+  .container { max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem; }
+  header { text-align: center; margin-bottom: 2.5rem; }
+  header h1 { font-size: 1.8rem; color: #16213e; margin-bottom: 0.5rem; }
+  header p { color: #555; font-size: 1rem; }
+  .card { background: #fff; border-radius: 12px; padding: 2rem; margin-bottom: 1.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .card h2 { font-size: 1.15rem; margin-bottom: 1.25rem; color: #16213e; border-bottom: 2px solid #f0a500; padding-bottom: 0.5rem; display: inline-block; }
+  .field { margin-bottom: 1.25rem; }
+  .field label { display: block; font-weight: 600; margin-bottom: 0.35rem; font-size: 0.92rem; color: #333; }
+  .field input[type="range"] { width: 100%; accent-color: #16213e; }
+  .field .range-labels { display: flex; justify-content: space-between; font-size: 0.78rem; color: #777; margin-top: 0.2rem; }
+  .field .current-val { font-weight: 700; color: #16213e; font-size: 1.1rem; margin-left: 0.5rem; }
+  .divider { border: none; border-top: 1px solid #e8e0d5; margin: 1.5rem 0; }
+  .results { background: linear-gradient(135deg, #16213e, #1a1a2e); color: #fff; border-radius: 12px; padding: 2rem; }
+  .results h2 { color: #f0a500; border-bottom-color: #f0a500; }
+  .result-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .result-row:last-child { border-bottom: none; }
+  .result-label { font-size: 0.95rem; opacity: 0.85; }
+  .result-value { font-size: 1.4rem; font-weight: 700; color: #f0a500; }
+  .result-value.annual { font-size: 1.7rem; }
+  .context { font-size: 0.82rem; opacity: 0.7; margin-top: 1.5rem; line-height: 1.5; }
+  .context a { color: #f0a500; }
+  footer { text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e8e0d5; color: #777; font-size: 0.85rem; }
+  footer a { color: #16213e; font-weight: 600; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  @media (max-width: 500px) { header h1 { font-size: 1.4rem; } .card { padding: 1.25rem; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>📐 Adjuster ROI Calculator</h1>
+    <p>See what switching from traditional photo documentation to 3D room scanning actually saves.</p>
+  </header>
+
+  <div class="card">
+    <h2>Your Numbers</h2>
+
+    <div class="field">
+      <label>Claims per month <span class="current-val" id="claimsVal">20</span></label>
+      <input type="range" id="claims" min="5" max="80" value="20" step="1">
+      <div class="range-labels"><span>5</span><span>80</span></div>
+    </div>
+
+    <div class="field">
+      <label>Minutes saved per claim (vs. photos + manual notes) <span class="current-val" id="minsVal">45</span></label>
+      <input type="range" id="minsSaved" min="15" max="120" value="45" step="5">
+      <div class="range-labels"><span>15 min</span><span>2 hrs</span></div>
+    </div>
+
+    <div class="field">
+      <label>Re-measurement trips eliminated per month <span class="current-val" id="retripsVal">3</span></label>
+      <input type="range" id="retrips" min="0" max="15" value="3" step="1">
+      <div class="range-labels"><span>0</span><span>15</span></div>
+    </div>
+
+    <div class="field">
+      <label>Hours saved per avoided re-trip <span class="current-val" id="retripHrsVal">2</span></label>
+      <input type="range" id="retripHrs" min="1" max="5" value="2" step="0.5">
+      <div class="range-labels"><span>1 hr</span><span>5 hrs</span></div>
+    </div>
+
+    <div class="field">
+      <label>Your effective hourly rate ($) <span class="current-val" id="rateVal">75</span></label>
+      <input type="range" id="rate" min="40" max="200" value="75" step="5">
+      <div class="range-labels"><span>$40</span><span>$200</span></div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="field">
+      <label>⏱️ Minutes saved on documentation per claim <span class="current-val" id="perClaimVal">45</span></label>
+      <p style="font-size:0.82rem;color:#888;margin-top:0.3rem;">One walk-through with your iPhone vs. 30+ photos + tape-measure notes + sketch.</p>
+    </div>
+
+    <div class="field">
+      <label>📋 Time saved on Xactimate data entry per claim <span class="current-val" id="xactVal">30</span></label>
+      <input type="range" id="xactSaved" min="10" max="90" value="30" step="5">
+      <div class="range-labels"><span>10 min</span><span>90 min</span></div>
+    </div>
+  </div>
+
+  <div class="results">
+    <h2>Annual Savings</h2>
+    <div class="result-row">
+      <span class="result-label">Hours saved per month</span>
+      <span class="result-value" id="hrsMonth">31</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">Dollar value per month</span>
+      <span class="result-value" id="dollarMonth">$2,325</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">Hours saved per year</span>
+      <span class="result-value" id="hrsYear">372</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">Annual dollar value</span>
+      <span class="result-value annual" id="dollarYear">$27,900</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">Additional claims you could handle per year</span>
+      <span class="result-value" id="extraClaims">56</span>
+    </div>
+    <p class="context">
+      Based on industry research: adjusters spend <strong>2–2.5 hours per claim</strong> on documentation and Xactimate data entry (Carrier Management, 2026).
+      <strong>3D scanning eliminates re-measurement trips</strong> — the #1 time-waster reported by field adjusters.
+      Calculations use your inputs above. <a href="#" id="resetLink">Reset to defaults</a>.
+    </p>
+  </div>
+
+  <footer>
+    <p>Built by <a href="https://claimnorth.com">ClaimNorth</a> — scope a room with the phone already in your pocket. 📱→📐</p>
+    <p style="margin-top:0.3rem;font-size:0.78rem;">Open-source adjuster tools. Data backed by <a href="https://github.com/dannyzeiger/gs-measurement-benchmarks">GS Measurement Benchmarks</a>.</p>
+  </footer>
+</div>
+
+<script>
+const els = {
+  claims: document.getElementById('claims'),
+  minsSaved: document.getElementById('minsSaved'),
+  retrips: document.getElementById('retrips'),
+  retripHrs: document.getElementById('retripHrs'),
+  rate: document.getElementById('rate'),
+  xactSaved: document.getElementById('xactSaved'),
+};
+const vals = {
+  claims: document.getElementById('claimsVal'),
+  minsSaved: document.getElementById('minsVal'),
+  retrips: document.getElementById('retripsVal'),
+  retripHrs: document.getElementById('retripHrsVal'),
+  rate: document.getElementById('rateVal'),
+  xactSaved: document.getElementById('xactVal'),
+  perClaim: document.getElementById('perClaimVal'),
+};
+const results = {
+  hrsMonth: document.getElementById('hrsMonth'),
+  dollarMonth: document.getElementById('dollarMonth'),
+  hrsYear: document.getElementById('hrsYear'),
+  dollarYear: document.getElementById('dollarYear'),
+  extraClaims: document.getElementById('extraClaims'),
+};
+const defaults = { claims:20, minsSaved:45, retrips:3, retripHrs:2, rate:75, xactSaved:30 };
+
+function calc() {
+  const claims = parseInt(els.claims.value);
+  const minsDoc = parseInt(els.minsSaved.value);
+  const retrips = parseInt(els.retrips.value);
+  const retripHrs = parseFloat(els.retripHrs.value);
+  const rate = parseInt(els.rate.value);
+  const xactMins = parseInt(els.xactSaved.value);
+
+  vals.claims.textContent = claims;
+  vals.minsSaved.textContent = minsDoc;
+  vals.retrips.textContent = retrips;
+  vals.retripHrs.textContent = retripHrs;
+  vals.rate.textContent = rate;
+  vals.xactSaved.textContent = xactMins;
+  vals.perClaim.textContent = minsDoc + xactMins;
+
+  const docHrsMonth = (minsDoc / 60) * claims;
+  const xactHrsMonth = (xactMins / 60) * claims;
+  const retripHrsMonth = retrips * retripHrs;
+  const totalHrsMonth = docHrsMonth + xactHrsMonth + retripHrsMonth;
+  const dollarMonth = totalHrsMonth * rate;
+  const totalHrsYear = totalHrsMonth * 12;
+  const dollarYear = dollarMonth * 12;
+  const avgHrsPerClaim = 2.5;
+  const extraClaims = Math.round(totalHrsYear / avgHrsPerClaim);
+
+  results.hrsMonth.textContent = Math.round(totalHrsMonth);
+  results.dollarMonth.textContent = '$' + Math.round(dollarMonth).toLocaleString();
+  results.hrsYear.textContent = Math.round(totalHrsYear).toLocaleString();
+  results.dollarYear.textContent = '$' + Math.round(dollarYear).toLocaleString();
+  results.extraClaims.textContent = extraClaims;
+}
+
+Object.values(els).forEach(el => el.addEventListener('input', calc));
+document.getElementById('resetLink').addEventListener('click', function(e) {
+  e.preventDefault();
+  Object.entries(defaults).forEach(([k, v]) => { els[k].value = v; });
+  calc();
+});
+calc();
+</script>
+</body>
+</html>
